@@ -11,6 +11,8 @@ Converter program works in Windows 2000 and newer. Requires .NET framework 3.5
 
 Note: ffmpeg.exe and vdub.exe executables must be in the same directory as DOSCONV.EXE (obtain the FFMPEG binary from the ffmpeg project and vdub.exe from it's author - version 1.10.4 of Virtual Dub was used). Intel Indeo 4.2 codec might be required to be installed on your system. And input files in non-English characters are not supported by the program (you can convert them first by using UNI2C437 program).
 
+Example of the program setup will all required external programs:
+
 <img width="1687" height="964" alt="DOS" src="https://github.com/user-attachments/assets/c39f967f-3b67-4166-9bd9-d9894f6d24a0" />
 
 **Creating backup of your multimedia files prior converting is highly encouraged, as they might be overwritten/renamed/damaged during the conversion process.**
@@ -66,7 +68,3 @@ GWC.WriteLine("   {0} -%ISCUDA% -i \"{1}\" -acodec pcm_s16le -map 0:a -ar 22050 
 FFMPEG command:
 
 GWC.WriteLine("   {0} -%ISCUDA% -i \"{1}\" -filter_complex \"scale='iw*min(1,min(640/iw,480/ih))':-1:flags=lanczos,pad=ceil(iw/4)*4:ceil(ih/4)*4\" -pix_fmt argb -map_metadata -1 \"{2}\"", FFMPEGPTH, FPTHNEW, FNEW);
-
-Example of the program setup will all required external programs:
-
-<img width="1687" height="964" alt="DOS" src="https://github.com/user-attachments/assets/c361f7f8-4952-4b82-b2d0-49bb8d6d4bab" />
